@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roma in 4 Ciak - Mastroianni</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #121212;
+            --panel-bg: #1e1e1e;
+            --accent-gold: #d4af37;
+            --text-light: #f0f0f0;
+            --text-muted: #aaa;
+            --youtube-red: #ff0000;
+        }
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            margin: 0; background-color: var(--bg-dark); 
+            color: var(--text-light); height: 100vh; overflow: hidden;
+            display: flex;
+        }
+
+        #side-panel {
+            width: 420px; height: 100vh;
+            background: var(--panel-bg);
+            border-right: 2px solid var(--accent-gold);
+            display: flex; flex-direction: column;
+            position: relative; z-index: 100;
+            box-shadow: 10px 0 30px rgba(0,0,0,0.5);
+        }
+
+        #map-container { flex-grow: 1; height: 100vh; }
+        #map { width: 100%; height: 100%; filter: brightness(0.8) contrast(1.2); }
+
+        .panel-padding { padding: 35px; flex-grow: 1; overflow-y: auto; padding-bottom: 100px; }
+
+        h1 { font-family: 'Playfair Display', serif; color: var(--accent-gold); font-size: 2.4em; margin: 0; line-height: 1.1; }
+        .subtitle { font-size: 0.9em; color: var(--text-muted); margin-bottom: 30px; letter-spacing: 1px; }
+
+        .tappa-view { display: none; animation: fadeIn 0.5s ease; }
+        .tappa-view.active { display: block; }
+
+        .tag-momento { 
+            display: inline-block; background: var(--accent-gold); color: black; 
+            padding: 3px 12px; border-radius: 4px; font-weight: bold; font-size: 0.7em;
+            text-transform: uppercase; margin-bottom: 10px;
+        }
+
+        .desc-lunga { font-size: 0.95em; line-height: 1.6; color: #ddd; margin: 20px 0; }
+
+        .curiosita-box { 
+            background: rgba(212, 175, 55, 0.1); padding: 20px; border-radius: 10px; 
+            border-left: 4px solid var(--accent-gold); font-style: italic; font-size: 0.9em; margin: 20px 0;
+        }
+
+        .section-label { color: var(--accent-gold); font-weight: 600; font-size: 0.75em; text-transform: uppercase; letter-spacing: 1.5px; display: block; margin-top: 25px; }
+
+        .quote { font-family: 'Playfair Display', serif; font-size: 1.2em; border-left: 2px solid #444; padding-left: 15px; margin: 15px 0; }
+
+        .nav-footer { 
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            background: #181818; padding: 20px 35px; box-sizing: border-box;
+            display: flex; gap: 15px; border-top: 1px solid #333;
+        }
+
+        .btn {
+            flex: 1; padding: 12px; border-radius: 5px; font-weight: 600; 
+            cursor: pointer; transition: 0.3s; font-family: 'Poppins', sans-serif;
+            text-transform: uppercase; font-size: 0.8em; letter-spacing: 1px;
+            border: 1px solid var(--accent-gold);
+        }
+
+        .btn-gold { background: var(--accent-gold); color: black; }
+        .btn-gold:hover { background: #b5952f; }
+        .btn-outline { background: transparent; color: var(--accent-gold); }
+        .btn-outline:hover { background: rgba(212, 175, 55, 0.1); }
+        .btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        .btn-audio { 
+            display: block; text-align: center; border: 1px solid var(--youtube-red); 
+            color: var(--text-light); text-decoration: none; padding: 12px; border-radius: 5px; 
+            font-weight: 600; margin-top: 20px; font-size: 0.8em; transition: background-color 0.3s;
+        }
+        .btn-audio:hover { background: var(--youtube-red); color: white; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div id="side-panel">
+    <div class="panel-padding">
+        <div id="intro" class="tappa-view active">
+            <h1>Roma in 4 Ciak</h1>
+            <p class="subtitle">Sulle orme di Marcello Mastroianni</p>
+            <p>Esplora i luoghi che hanno reso Marcello un'icona globale. Un itinerario tra set leggendari, curiosità storiche e le atmosfere di una Roma che non smette di sognare.</p>
+            <button class="btn btn-gold" style="width: 100%; margin-top: 20px;" onclick="inizia()">Inizia l'esperienza</button>
+        </div>
+
+        <div id="main-content" class="tappa-view">
+            <div id="tappa-body"></div>
+        </div>
+    </div>
+
+    <div id="nav-bar" class="nav-footer" style="display: none;">
+        <button class="btn btn-outline" id="prev-btn" onclick="muovi(-1)">Indietro</button>
+        <button class="btn btn-gold" id="next-btn" onclick="muovi(1)">Avanti</button>
+    </div>
+</div>
+
+<div id="map-container">
+    <div id="map"></div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    let tappe = [];
+    let current = 0;
+    let markers = [];
+    
+    let map = L.map('map', {zoomControl: false}).setView([41.9028, 12.4964], 14);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_labels_under/{z}/{x}/{y}{r}.png').addTo(map);
+
+    fetch('data.json')
+        .then(res => res.json())
+        .then(data => {
+            tappe = data.itinerari[0].tappe;
+            tappe.forEach((t, i) => {
+                const marker = L.circleMarker(t.coordinate, {
+                    color: '#d4af37', fillColor: '#d4af37', fillOpacity: 1, radius: 6
+                }).addTo(map);
+                
+                marker.on('click', () => { if(tappe.length > 0) { vaiATappa(i); } });
+                markers.push(marker);
+            });
+        });
+
+    function inizia() {
+        document.getElementById('intro').classList.remove('active');
+        document.getElementById('main-content').classList.add('active');
+        document.getElementById('nav-bar').style.display = 'flex';
+        current = 0;
+        aggiornaUI();
+    }
+
+    function muovi(delta) {
+        current += delta;
+        aggiornaUI();
+    }
+
+    function vaiATappa(index) {
+        current = index;
+        inizia();
+    }
+
+    function aggiornaUI() {
+        const t = tappe[current];
+        const container = document.getElementById('tappa-body');
+        
+        container.innerHTML = `
+            <span class="tag-momento">${t.momento_giornata}</span>
+            <h1>${t.nome}</h1>
+            
+            <p class="desc-lunga">${t.descrizione_lunga}</p>
+            
+            <div class="curiosita-box">
+                <b style="color: var(--accent-gold); display:block; margin-bottom:5px;">🎬 LO SAPEVI?</b>
+                ${t.curiosita}
+            </div>
+
+            <span class="section-label">Citazione</span>
+            <div class="quote">"${t.esperienza_culturale.letteratura.citaz}"</div>
+            <p style="font-size:0.8em; text-align:right; color:var(--text-muted)">— ${t.esperienza_culturale.letteratura.autore}</p>
+
+            <span class="section-label">Atmosfera</span>
+            <p style="font-size:0.9em;">
+                <b>Luce:</b> ${t.esperienza_culturale.atmosfera.luce}<br>
+                <b>Emozione:</b> ${t.esperienza_culturale.atmosfera.emozione}
+            </p>
+
+            <a href="${t.esperienza_culturale.musica.link_audio}" target="_blank" rel="noopener noreferrer" class="btn-audio">
+                ▶ YOUTUBE: ${t.esperienza_culturale.musica.brano}
+            </a>
+        `;
+
+        map.flyTo(t.coordinate, 16);
+        
+        document.getElementById('prev-btn').disabled = (current === 0);
+        const nextBtn = document.getElementById('next-btn');
+        if (current === tappe.length - 1) {
+            nextBtn.innerHTML = "Ricomincia";
+            nextBtn.onclick = () => location.reload();
+        } else {
+            nextBtn.innerHTML = "Avanti";
+            nextBtn.onclick = () => muovi(1);
+        }
+    }
+</script>
+
+</body>
+</html>

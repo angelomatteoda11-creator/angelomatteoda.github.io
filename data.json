@@ -1,0 +1,126 @@
+{
+  "itinerari": [
+    {
+      "id": "mastroianni_01",
+      "nome": "Roma in 4 Ciak: Mastroianni",
+      "sottotitolo": "Un viaggio tra mito e realtà nelle tappe della Dolce Vita",
+      "tappe": [
+        {
+          "numero": 1,
+          "nome": "Fontana di Trevi",
+          "coordinate": [41.9009, 12.4833],
+          "momento_giornata": "Alba",
+          "descrizione_lunga": "Questa maestosa mostra d'acqua non è solo un capolavoro barocco di Nicola Salvi, ma il palcoscenico del momento più iconico del cinema mondiale. Qui, la monumentale architettura si fonde con il mito, trasformando il marmo in un sogno liquido che riflette la grandezza di Roma e l'eleganza senza tempo di Marcello.",
+          "curiosita": "Durante le riprese della celebre scena nel cuore della notte, Marcello dovette indossare una muta da sub sotto i vestiti e bere quasi un'intera bottiglia di vodka per sopportare l'acqua gelida della fontana, mentre Anita Ekberg non mostrava alcun segno di sofferenza.",
+          "esperienza_culturale": {
+            "musica": {
+              "compositore": "Nino Rota",
+              "brano": "La Dolce Vita (Main Theme)",
+              "link_audio": "https://www.youtube.com/results?search_query=La+Dolce+Vita+Main+Theme+Nino+Rota"
+            },
+            "letteratura": {
+              "autore": "Federico Fellini",
+              "citaz": "Marcello, come here! Hurry up!"
+            },
+            "atmosfera": {
+              "luce": "Luce fredda e argentea che accarezza i marmi",
+              "emozione": "Incanto onirico e stupore"
+            }
+          }
+        },
+        {
+          "numero": 2,
+          "nome": "Piazza Navona",
+          "coordinate": [41.8992, 12.4736],
+          "momento_giornata": "Mattino",
+          "descrizione_lunga": "Costruita sulle ceneri dello Stadio di Domiziano, Piazza Navona è il trionfo del Barocco romano. Rappresenta il cuore pulsante dell'eleganza cittadina, dove il tempo sembra essersi fermato tra artisti di strada e i caffè storici che circondano la maestosa Fontana dei Quattro Fiumi.",
+          "curiosita": "Qui l'atmosfera richiama le collaborazioni storiche di Mastroianni. Marcello considerava la Loren la sua partner artistica ideale. Le loro passeggiate cinematografiche a Roma hanno definito l'immaginario romantico italiano nel mondo.",
+          "esperienza_culturale": {
+            "musica": {
+              "compositore": "Armando Trovajoli",
+              "brano": "Tema di Filumena (Matrimonio all'italiana)",
+              "link_audio": "https://www.youtube.com/results?search_query=Tema+di+Filumena+Matrimonio+all+italiana+Armando+Trovajoli"
+            },
+            "letteratura": {
+              "autore": "Ennio Flaiano",
+              "citaz": "A Roma la linea retta è la distanza più lunga tra due punti."
+            },
+            "atmosfera": {
+              "luce": "Sole zenitale che accende l'ocra dei palazzi",
+              "emozione": "Vitalità e mondanità"
+            }
+          }
+        },
+        {
+          "numero": 3,
+          "nome": "Palazzo Federici",
+          "coordinate": [41.9184, 12.5191],
+          "momento_giornata": "Pomeriggio",
+          "descrizione_lunga": "Un colosso di cemento e storia, Palazzo Federici è il più grande complesso di case popolari costruito a Roma negli anni '30. Le sue corti interne raccontano una Roma meno monumentale ma profondamente autentica, legata alla memoria collettiva del quartiere.",
+          "curiosita": "Le geometrie razionaliste di questo palazzo sono state spesso usate nel cinema per rappresentare la vita quotidiana romana. Mastroianni scelse spesso ruoli complessi per sfidare l'immagine di 'latin lover' che il pubblico gli aveva cucito addosso.",
+          "esperienza_culturale": {
+            "musica": {
+              "compositore": "Armando Trovajoli",
+              "brano": "Ieri, Oggi, Domani (Titoli)",
+              "link_audio": "https://www.youtube.com/results?search_query=Ieri+Oggi+Domani+Titoli+Armando+Trovajoli"
+            },
+            "letteratura": {
+              "autore": "Ettore Scola",
+              "citaz": "Non è l'inquilino che è antifascista, è il fascismo che è anti-inquilino."
+            },
+            "atmosfera": {
+              "luce": "Ombre lunghe e drammatiche nei cortili",
+              "emozione": "Intimità profonda e malinconia"
+            }
+          }
+        },
+        {
+          "numero": 4,
+          "nome": "Piazza del Popolo",
+          "coordinate": [41.9107, 12.4763],
+          "momento_giornata": "Tramonto",
+          "descrizione_lunga": "La grandiosa porta d'accesso a Roma, dominata dall'Obelisco Flaminio. È lo spazio dove il Tridente romano si apre verso il mondo, un luogo di incontri intellettuali e passeggiate senza fine, simbolo della città che accoglie e affascina da secoli.",
+          "curiosita": "Marcello viveva a pochi passi da qui, in via di Ripetta. Per lui Piazza del Popolo non era un set, ma il soggiorno di casa. Spesso si fermava ai tavolini dei caffè per leggere il giornale e osservare il passaggio della gente, lontano dai riflettori.",
+          "esperienza_culturale": {
+            "musica": {
+              "compositore": "Nino Rota",
+              "brano": "Otto e Mezzo (La Passerella)",
+              "link_audio": "https://www.youtube.com/results?search_query=Otto+e+Mezzo+La+Passerella+Nino+Rota"
+            },
+            "letteratura": {
+              "autore": "Marcello Mastroianni",
+              "citaz": "La mia vera vocazione sarebbe stata l'architetto."
+            },
+            "atmosfera": {
+              "luce": "Cielo che vira dal rosa all'arancio bruciato",
+              "emozione": "Ispirazione e libertà"
+            }
+          }
+        },
+        {
+          "numero": 5,
+          "nome": "Via Vittorio Veneto",
+          "coordinate": [41.9068, 12.4891],
+          "momento_giornata": "Notte",
+          "descrizione_lunga": "La strada che ha dato il nome a un'intera epoca. Via Veneto è il simbolo del boom economico, dei paparazzi e delle notti infinite passate tra i tavolini dei caffè. Un viale alberato che ancora oggi emana un fascino magnetico e decadente.",
+          "curiosita": "Nonostante Marcello fosse il volto simbolo di Via Veneto nel mondo, lui odiava la mondanità aggressiva. Fellini dovette ricostruire l'intera strada a Cinecittà perché l'attore preferiva girare in un ambiente controllato e meno caotico rispetto alla via reale.",
+          "esperienza_culturale": {
+            "musica": {
+              "compositore": "Perez Prado",
+              "brano": "Patricia",
+              "link_audio": "https://www.youtube.com/results?search_query=Patricia+Perez+Prado"
+            },
+            "letteratura": {
+              "autore": "Ennio Flaiano",
+              "citaz": "Coraggio, il meglio è passato."
+            },
+            "atmosfera": {
+              "luce": "Bagliori di neon e lampioni caldi",
+              "emozione": "Nostalgia elegante e mistero"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
